@@ -1,0 +1,18 @@
+{
+  "name": "zeediet-smart-clinic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.9",
+    "alpinejs": "^3.14.9",
+    "autoprefixer": "^10.4.20",
+    "laravel-vite-plugin": "^1.2.0",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.0.7"
+  }
+}

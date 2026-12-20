@@ -1,0 +1,48 @@
+<?php
+
+return [
+    'accepted' => 'پذیرفتن :attribute الزامی است.',
+    'array' => ':attribute باید یک فهرست معتبر باشد.',
+    'boolean' => 'مقدار :attribute معتبر نیست.',
+    'confirmed' => 'تکرار :attribute با مقدار آن یکسان نیست.',
+    'current_password' => 'رمز عبور فعلی صحیح نیست.',
+    'email' => 'قالب :attribute معتبر نیست.',
+    'exists' => 'مقدار انتخاب‌شده برای :attribute معتبر نیست.',
+    'integer' => ':attribute باید عدد صحیح باشد.',
+    'max' => [
+        'array' => 'تعداد موارد :attribute نباید بیشتر از :max باشد.',
+        'file' => 'حجم :attribute نباید بیشتر از :max کیلوبایت باشد.',
+        'numeric' => 'مقدار :attribute نباید بیشتر از :max باشد.',
+        'string' => 'طول :attribute نباید بیشتر از :max نویسه باشد.',
+    ],
+    'min' => [
+        'array' => 'تعداد موارد :attribute باید دست‌کم :min باشد.',
+        'file' => 'حجم :attribute باید دست‌کم :min کیلوبایت باشد.',
+        'numeric' => 'مقدار :attribute باید دست‌کم :min باشد.',
+        'string' => 'طول :attribute باید دست‌کم :min نویسه باشد.',
+    ],
+    'regex' => 'قالب :attribute معتبر نیست.',
+    'required' => 'واردکردن :attribute الزامی است.',
+    'string' => ':attribute باید متن باشد.',
+    'unique' => 'این :attribute قبلاً ثبت شده است.',
+    'password' => [
+        'letters' => 'رمز عبور باید دست‌کم یک حرف داشته باشد.',
+        'numbers' => 'رمز عبور باید دست‌کم یک عدد داشته باشد.',
+        'mixed' => 'رمز عبور باید شامل حروف بزرگ و کوچک باشد.',
+        'symbols' => 'رمز عبور باید دست‌کم یک نماد داشته باشد.',
+        'uncompromised' => 'این رمز عبور در رخدادهای افشای اطلاعات دیده شده است؛ رمز دیگری انتخاب کنید.',
+    ],
+    'attributes' => [
+        'name' => 'نام',
+        'mobile' => 'شماره موبایل',
+        'email' => 'ایمیل',
+        'password' => 'رمز عبور',
+        'current_password' => 'رمز عبور فعلی',
+        'role_ids' => 'نقش‌ها',
+        'permissions' => 'مجوزها',
+        'display_name' => 'نام نمایشی',
+        'clinic_name' => 'نام کلینیک',
+        'clinic_phone' => 'تلفن کلینیک',
+        'clinic_address' => 'نشانی کلینیک',
+    ],
+];
