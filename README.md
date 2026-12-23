@@ -17,6 +17,20 @@
 - MySQL 8 با `utf8mb4`
 - Node.js و npm برای ساخت دارایی‌های رابط کاربری
 
+## Docker development
+
+From the project directory, install PHP dependencies with Composer, then copy the Docker environment template and generate a local application key.
+
+```powershell
+composer install
+Copy-Item .env.docker.example .env.docker
+php artisan key:generate --show
+```
+
+Set `APP_KEY` in `.env.docker` to the generated value, then run `docker compose up -d --build`. Open [the local preview](http://localhost:8000). The app runs migrations and seeders on startup. The database and credentials in the template are for local development only. Keep `.env.docker` out of Git.
+
+Create an administrator with `docker compose exec app php artisan app:create-admin`. Stop the services with `docker compose down` to retain the database volume.
+
 ## راه‌اندازی محلی (پس از فراهم‌شدن پیش‌نیازها)
 
 ```bash

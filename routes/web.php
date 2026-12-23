@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AppointmentController;
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\BodyAssessmentController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\ClientCsvController;
 use App\Http\Controllers\Admin\DeviceController;
 use App\Http\Controllers\Admin\FollowUpController;
 use App\Http\Controllers\Admin\NutritionPlanController;
@@ -69,17 +70,25 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/clients/search', [ClientController::class, 'search'])->name('clients.search');
         Route::middleware('permission:clients.view')->group(function (): void {
             Route::get('/clients', [ClientController::class, 'index'])->name('clients.index');
-            Route::get('/clients/{client}', [ClientController::class, 'show'])->name('clients.show');
+            Route::get('/clients/export', [ClientCsvController::class, 'export'])->name('clients.export');
+            Route::get('/clients/{client}', [ClientController::class, 'show'])->whereNumber('client')->name('clients.show');
         });
         Route::middleware('permission:clients.create')->group(function (): void {
             Route::get('/clients/create', [ClientController::class, 'create'])->name('clients.create');
             Route::post('/clients', [ClientController::class, 'store'])->name('clients.store');
+            Route::get('/clients/import', [ClientCsvController::class, 'form'])->name('clients.import');
+            Route::get('/clients/import/template', [ClientCsvController::class, 'template'])->name('clients.import.template');
+            Route::post('/clients/import', [ClientCsvController::class, 'import'])->name('clients.import.store');
         });
         Route::middleware('permission:clients.edit')->group(function (): void {
             Route::get('/clients/{client}/edit', [ClientController::class, 'edit'])->name('clients.edit');
             Route::put('/clients/{client}', [ClientController::class, 'update'])->name('clients.update');
             Route::post('/clients/{client}/portal-account', [ClientController::class, 'createPortalAccount'])->name('clients.portal-account');
         });
+        Route::post('/clients/{client}/documents', [\App\Http\Controllers\Admin\ClientDocumentController::class, 'store'])
+            ->middleware(['permission:clients.view', 'permission:clients.edit', 'permission:clients.view_sensitive'])->name('clients.documents.store');
+        Route::get('/clients/{client}/documents/{document}', [\App\Http\Controllers\Admin\ClientDocumentController::class, 'download'])
+            ->middleware(['permission:clients.view', 'permission:clients.view_sensitive'])->name('clients.documents.download');
         Route::post('/clients/{client}/notes', [ClientController::class, 'storeNote'])
             ->middleware('permission:clients.notes.manage')->name('clients.notes.store');
 
@@ -108,6 +117,7 @@ Route::middleware('auth')->group(function (): void {
             Route::post('/services', [ServiceController::class, 'store'])->name('services.store');
             Route::get('/services/{service}/edit', [ServiceController::class, 'edit'])->name('services.edit');
             Route::put('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
+            Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
             Route::patch('/services/{service}/status', [ServiceController::class, 'toggleStatus'])->name('services.status');
         });
 
@@ -124,6 +134,7 @@ Route::middleware('auth')->group(function (): void {
             Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
             Route::get('/packages/create', [PackageController::class, 'create'])->name('packages.create');
             Route::post('/packages', [PackageController::class, 'store'])->name('packages.store');
+            Route::get('/packages/{package}', [PackageController::class, 'show'])->name('packages.show');
             Route::get('/packages/{package}/edit', [PackageController::class, 'edit'])->name('packages.edit');
             Route::put('/packages/{package}', [PackageController::class, 'update'])->name('packages.update');
             Route::patch('/packages/{package}/status', [PackageController::class, 'toggleStatus'])->name('packages.status');

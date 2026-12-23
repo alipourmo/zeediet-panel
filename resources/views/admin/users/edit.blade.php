@@ -8,9 +8,11 @@
         <div class="field"><label for="mobile">شماره موبایل <span class="required">*</span></label><input id="mobile" name="mobile" type="tel" inputmode="tel" dir="ltr" value="{{ old('mobile', $user->mobile) }}" required></div>
         <div class="field"><label for="email">ایمیل <span class="muted">(اختیاری)</span></label><input id="email" name="email" type="email" dir="ltr" value="{{ old('email', $user->email) }}"></div>
         <fieldset class="field field-full"><legend>نقش‌ها <span class="required">*</span></legend><div class="role-options">
-            @foreach($roles as $role)<label class="role-option"><input type="checkbox" name="role_ids[]" value="{{ $role->id }}" @checked(in_array($role->id, (array) old('role_ids', $user->roles->pluck('id')->all())))><span><strong>{{ $role->display_name }}</strong><small>{{ $role->description }}</small></span></label>@endforeach
+            @foreach($roles as $role)<label class="role-option"><input type="checkbox" name="role_ids[]" value="{{ $role->id }}" @checked(in_array($role->id, (array) old('role_ids', $user->roles->pluck('id')->all())))><span><strong>{{ $role->display_name }}</strong><small>{{ $role->description }}</small></span></label>
+@endforeach
         </div></fieldset>
-        @if($user->is(auth()->user()))<p class="small-note field-full">نقش حساب فعلی در این فرم قابل تغییر نیست.</p>@endif
+        @if($user->is(auth()->user()))<p class="small-note field-full">نقش حساب فعلی در این فرم قابل تغییر نیست.</p>
+@endif
         <div class="form-footer field-full"><p class="small-note">رمز عبور از این فرم تغییر نمی‌کند؛ برای بازنشانی امن از عملیات اختصاصی فهرست کاربران استفاده کنید.</p><button class="button button-primary" type="submit">ذخیره تغییرات</button></div>
     </form></section>
 @endsection

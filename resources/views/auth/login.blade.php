@@ -17,6 +17,6 @@
             @error('password')<small class="field-error">{{ $message }}</small>@enderror
         </div>
         <label class="checkbox-row"><input type="checkbox" name="remember" value="1"><span>مرا به خاطر بسپار</span></label>
-        <button class="button button-primary button-block" type="submit">ورود امن <span aria-hidden="true">←</span></button>
+        <button class="button button-primary button-block" type="submit">ورود امن <span aria-hidden="true"><x-icon name="arrow-left" /></span></button>
     </form>
 @endsection

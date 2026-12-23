@@ -1,0 +1,101 @@
+/* Sidebar navigation scrolls independently of the profile. */
+.sidebar .brand, .sidebar .sidebar-profile { flex: 0 0 auto; }
+.sidebar-navigation {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto;
+    overscroll-behavior: contain; scrollbar-width: thin;
+    scrollbar-color: #bfc3cc transparent; padding: 0 2px 12px;
+}
+.sidebar-navigation:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.sidebar-profile { margin-top: 0; }
+.sidebar-profile .user-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.sidebar-profile form { margin: 0; }
+.mobile-menu-bar { display: none; }
+.lucide-icon { display: inline-block; flex: none; vertical-align: middle; }
+.nav-icon { display: grid; place-items: center; flex: none; }
+.dashboard-appointment-heading, .dashboard-period-controls, .period-toggle {
+    display: flex; align-items: center; gap: 12px;
+}
+.dashboard-appointment-heading, .dashboard-period-controls { flex-wrap: wrap; }
+.dashboard-appointment-heading { justify-content: space-between; }
+.period-toggle { gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #f5f5f7; }
+.period-toggle a { padding: 5px 12px; border-radius: 7px; color: var(--muted); font-size: 12px; }
+.period-toggle a.active { background: white; color: var(--deep); box-shadow: 0 1px 3px #0001; }
+.dashboard-stats .stat-icon { flex: none; }
+.client-record {
+    --record-line: #dedfe2;
+    --record-muted: #686b73;
+    color: #242529; display: grid; gap: 16px;
+}
+.client-record-header, .client-record-identity, .record-meta, .record-tabs,
+.record-panel-heading, .record-list-row { display: flex; align-items: center; }
+.client-record-header, .record-panel-heading, .record-list-row { justify-content: space-between; gap: 12px; }
+.client-record-header { padding: 2px 0 0; flex-wrap: wrap; }
+.client-record-identity { gap: 12px; min-width: 0; }
+.record-back {
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border-radius: 9px; color: #555860; flex: none;
+}
+.record-back:hover, .record-tabs a:hover { background: #e9eaed; }
+.record-avatar {
+    display: grid; place-items: center; flex: none;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #e3e5e9; color: #424650; font-size: 19px; font-weight: 700;
+}
+.client-record h1 { font-size: 24px; font-weight: 800; line-height: 1.5; margin: 0; }
+.record-meta { flex-wrap: wrap; gap: 6px 15px; color: var(--record-muted); font-size: 12px; }
+.record-meta span { white-space: nowrap; }
+.record-tabs { gap: 4px; overflow-x: auto; padding: 3px 0 5px; scrollbar-width: thin; }
+.record-tabs a {
+    flex: none; display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 13px; border: 1px solid transparent; border-radius: 12px;
+    color: #62656c; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.record-tabs a.active { color: #172f59; background: #fff; border-color: var(--record-line); box-shadow: 0 2px 5px #20242c0d; }
+.client-record .record-panel { border: 1px solid var(--record-line); border-radius: 17px; background: #fff; box-shadow: none; min-width: 0; }
+.record-panel-heading { padding: 15px 19px 8px; }
+.record-panel-heading h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.record-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 13px 10px; padding: 12px 19px 19px; }
+.record-field { min-width: 0; }
+.record-field > span { display: block; color: #4f525a; font-size: 12px; font-weight: 600; margin-bottom: 5px; }
+.record-field > strong {
+    display: block; min-height: 35px; padding: 7px 12px;
+    border: 1px solid #e8e8eb; border-radius: 12px;
+    background: #f5f5f6; color: #34363c; font-size: 13px; font-weight: 500; overflow-wrap: anywhere;
+}
+.record-muted { margin: 5px 19px 18px; color: var(--record-muted); font-size: 13px; }
+.record-panel > form:not(.note-form) { margin: 0 19px 18px; }
+.record-list-row { padding: 12px 19px; border-top: 1px solid var(--record-line); }
+.record-panel > .note-card { margin: 0 19px; }
+.record-panel > .note-form { margin-top: 12px; }
+.service-editor .role-options { gap: 10px; }
+.service-editor .role-option { display: flex; align-items: flex-start; gap: 12px; padding: 14px; min-width: 0; line-height: 1.7; background: #fff; }
+.service-editor .role-option:has(input:checked) { background: #fff5f6; }
+.service-editor .role-option input[type="hidden"] { display: none; }
+.service-editor .role-option input[type="checkbox"] {
+    width: 19px; height: 19px; min-width: 19px; flex: 0 0 19px;
+    margin: 3px 0 0; padding: 0; accent-color: var(--primary); box-shadow: none; cursor: pointer;
+    appearance: none; border: 1.5px solid #aeb2bb; border-radius: 4px; background: #fff;
+    display: grid; place-items: center;
+}
+.service-editor .role-option input[type="checkbox"]:checked { background: var(--primary); border-color: var(--primary); }
+.service-editor .role-option input[type="checkbox"]:checked::after {
+    content: ""; width: 5px; height: 9px; border: solid #fff;
+    border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -3px;
+}
+.service-editor .role-option input[type="checkbox"]:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.service-editor .role-option > span { min-width: 0; overflow-wrap: anywhere; }
+.service-editor .role-option strong { font-size: 14px; }
+.service-editor .role-option small { font-size: 12px; line-height: 1.8; margin-top: 4px; }
+.service-editor .service-regions .role-options { grid-template-columns: repeat(auto-fill,minmax(120px,1fr)); }
+.service-editor .service-regions .role-option { align-items: center; padding: 9px 12px; }
+.service-editor .service-regions .role-option input[type="checkbox"] { margin: 0; }
+@media (max-width: 760px) {
+    .mobile-menu-bar { display: flex; padding: 8px 14px; }
+    .record-fields { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 10px 13px 15px; }
+    .record-panel-heading { padding: 13px 13px 7px; }
+    .service-editor .role-options { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) {
+    .record-fields { grid-template-columns: 1fr; }
+    .client-record h1 { font-size: 20px; }
+}

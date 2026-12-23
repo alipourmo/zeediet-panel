@@ -2,11 +2,56 @@
 
 @section('title', 'داشبورد')
 @section('content')
-    <div class="page-header"><div><p class="eyebrow">نمای کلی</p><h1>داشبورد</h1><p class="muted">نمای عملیاتی بر اساس مجوزهای حساب شما</p></div><span class="badge badge-success"><span class="status-dot"></span> ZeeDiet</span></div>
+    <div class="page-header">
+        <div><p class="eyebrow">نمای کلی</p><h1>داشبورد</h1><p class="muted">نمای عملیاتی بر اساس مجوزهای حساب شما</p></div>
+    </div>
 
-    @if(count($stats))<section class="stats-grid dashboard-stats" aria-label="آمار سامانه">@foreach($stats as $stat)<article class="stat-card"><div class="stat-icon {{ $stat['tone'] }}">{{ $stat['icon'] }}</div><div><span>{{ $stat['label'] }}</span><strong>{{ number_format($stat['value']) }}</strong><small>{{ $stat['note'] }}</small></div></article>@endforeach</section>@else<div class="notice-card"><span class="notice-icon">i</span><p>برای نمایش آمار داشبورد، مجوز مشاهده یکی از دامنه‌ها را دریافت کنید.</p></div>@endif
+    @if(count($stats))
+        <section class="stats-grid dashboard-stats" aria-label="آمار سامانه">
+            @foreach($stats as $stat)
+                <article class="stat-card">
+                    <div class="stat-icon {{ $stat['tone'] }}"><x-icon :name="$stat['icon']" /></div>
+                    <div><span>{{ $stat['label'] }}</span><strong>{{ number_format($stat['value']) }}</strong><small>{{ $stat['note'] }}</small></div>
+                </article>
+            @endforeach
+        </section>
+    @else
+        <div class="notice-card"><span class="notice-icon"><x-icon name="info" /></span><p>برای نمایش آمار داشبورد، مجوز مشاهده یکی از دامنه‌ها را دریافت کنید.</p></div>
+    @endif
 
-    @can('appointments.view')<section class="panel dashboard-appointments"><div class="panel-heading"><div><h2>نوبت‌های امروز</h2><p class="muted">فقط نوبت‌های فعال امروز</p></div><a href="{{ route('admin.appointments.index') }}" class="text-link">همه نوبت‌ها ←</a></div>@if($appointmentsToday->isEmpty())<div class="empty-state"><div class="empty-icon">◷</div><h3>نوبت فعالی برای امروز نیست</h3></div>@else<div class="table-wrap"><table><thead><tr><th>ساعت</th><th>مراجع</th><th>خدمت</th><th>وضعیت</th><th></th></tr></thead><tbody>@foreach($appointmentsToday as $appointment)<tr><td data-label="ساعت">{{ substr($appointment->start_time,0,5) }}</td><td data-label="مراجع">{{ $appointment->client->full_name }}<small class="table-sub">{{ $appointment->client->file_number }}</small></td><td data-label="خدمت">{{ $appointment->services->pluck('name')->join('، ') ?: '—' }}</td><td data-label="وضعیت">{{ ['pending'=>'در انتظار','confirmed'=>'تأییدشده','checked_in'=>'پذیرش‌شده','in_progress'=>'در حال انجام','completed'=>'انجام‌شده'][$appointment->status] ?? $appointment->status }}</td><td data-label="جزئیات"><a class="button button-secondary button-sm" href="{{ route('admin.appointments.show',$appointment) }}">مشاهده</a></td></tr>@endforeach</tbody></table></div>@endif</section>@endcan
-
-    @can('audit.view')<section class="panel dashboard-audit"><div class="panel-heading"><div><h2>فعالیت‌های اخیر</h2><p class="muted">رویدادهای Audit Log</p></div><a href="{{ route('admin.audit.index') }}" class="text-link">همه رویدادها ←</a></div>@if($recentActivity->isEmpty())<div class="empty-state"><div class="empty-icon">✓</div><h3>هنوز فعالیتی ثبت نشده</h3></div>@else<div class="table-wrap"><table><thead><tr><th>رویداد</th><th>کاربر</th><th>زمان</th><th>IP</th></tr></thead><tbody>@foreach($recentActivity as $log)<tr><td data-label="رویداد"><span class="event-name">{{ $log->action }}</span></td><td data-label="کاربر">{{ $log->user?->name ?? 'سامانه' }}</td><td data-label="زمان">{{ $log->created_at?->format('Y-m-d H:i') }}</td><td data-label="IP" dir="ltr">{{ $log->ip_address ?? '—' }}</td></tr>@endforeach</tbody></table></div>@endif</section>@endcan
+    @can('appointments.view')
+        <section class="panel dashboard-appointments">
+            <div class="panel-heading dashboard-appointment-heading">
+                <div><h2>نوبت‌ها</h2><p class="muted">{{ $period === 'week' ? 'نوبت‌های فعال این هفته' : 'نوبت‌های فعال امروز' }}</p></div>
+                <div class="dashboard-period-controls">
+                    <div class="period-toggle" aria-label="بازه نوبت‌ها">
+                        <a class="{{ $period === 'today' ? 'active' : '' }}" href="{{ route('admin.dashboard', ['period' => 'today']) }}" @if($period === 'today') aria-current="true" @endif>امروز</a>
+                        <a class="{{ $period === 'week' ? 'active' : '' }}" href="{{ route('admin.dashboard', ['period' => 'week']) }}" @if($period === 'week') aria-current="true" @endif>این هفته</a>
+                    </div>
+                    <a href="{{ $period === 'week' ? route('admin.appointments.calendar') : route('admin.appointments.index', ['date' => today()->toDateString()]) }}" class="text-link">همه نوبت‌ها <x-icon name="arrow-left" /></a>
+                </div>
+            </div>
+            @if($appointments->isEmpty())
+                <div class="empty-state"><div class="empty-icon"><x-icon name="clock-3" /></div><h3>{{ $period === 'week' ? 'نوبت فعالی برای این هفته نیست' : 'نوبت فعالی برای امروز نیست' }}</h3></div>
+            @else
+                <div class="table-wrap"><table>
+                    <thead><tr>@if($period === 'week')<th>تاریخ</th>@endif<th>ساعت</th><th>مراجع</th><th>خدمت</th><th>وضعیت</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach($appointments as $appointment)
+                            <tr>
+                                @if($period === 'week')
+                                    <td data-label="تاریخ"><span x-data="jalaliDateLabel(@js($appointment->appointment_date->format('Y-m-d')), @js(config('app.timezone')))" x-text="label">{{ $appointment->appointment_date->format('Y-m-d') }}</span></td>
+                                @endif
+                                <td data-label="ساعت">{{ substr($appointment->start_time, 0, 5) }}</td>
+                                <td data-label="مراجع">{{ $appointment->client->full_name }}<small class="table-sub">{{ $appointment->client->file_number }}</small></td>
+                                <td data-label="خدمت">{{ $appointment->services->pluck('name')->join('، ') ?: '—' }}</td>
+                                <td data-label="وضعیت">{{ ['pending'=>'در انتظار','confirmed'=>'تأییدشده','checked_in'=>'پذیرش‌شده','in_progress'=>'در حال انجام','completed'=>'انجام‌شده'][$appointment->status] ?? $appointment->status }}</td>
+                                <td data-label="جزئیات"><a class="button button-secondary button-sm" href="{{ route('admin.appointments.show', $appointment) }}">مشاهده</a></td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table></div>
+            @endif
+        </section>
+    @endcan
 @endsection

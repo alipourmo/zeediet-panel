@@ -132,7 +132,7 @@ class DeviceSessionController extends Controller
             ->orderBy('name')->get();
         $devices = Device::query()->where('is_active', true)
             ->when($serviceIds !== null, fn (Builder $query) => $query->whereHas('services', fn (Builder $service) => $service->whereIn('services.id', $serviceIds)))
-            ->with(['services' => fn (Builder $query) => $query->where('is_active', true)->orderBy('name')])
+            ->with(['services' => fn ($relation) => $relation->where('is_active', true)->orderBy('name')])
             ->orderBy('name')->get();
         $operators = User::where('is_active', true)
             ->whereHas('roles', fn (Builder $query) => $query->where('name', 'operator'))

@@ -17,12 +17,12 @@ class ClientPackageController extends Controller
 {
     public function index(Request $request): View
     {
-        $search = trim((string) $request->query('q', ''));
-        $status = (string) $request->query('status', 'active');
-        $request->validate([
+        $filters = $request->validate([
             'q' => ['nullable', 'string', 'max:100'],
-            'status' => ['nullable', Rule::in(['active', 'completed', 'all'])],
+            'status' => ['nullable', Rule::in(['active', 'completed', 'cancelled', 'expired', 'all'])],
         ]);
+        $search = trim($filters['q'] ?? '');
+        $status = $filters['status'] ?? 'active';
         $clientPackages = ClientPackage::query()
             ->with(['client', 'package'])
             ->withSum('transactions', 'sessions')
@@ -43,11 +43,14 @@ class ClientPackageController extends Controller
 
     public function create(): View
     {
-        $clientId = request()->session()->getOldInput('client_id');
-        $initialClient = $clientId ? Client::where('status', 'active')->find($clientId) : null;
+        $clientId = old('client_id', request()->query('client_id'));
+        $initialClient = is_scalar($clientId) ? Client::where('status', 'active')->find($clientId) : null;
         $packages = Package::where('is_active', true)->with('services')->orderBy('name')->get();
+        $requestedPackage = request()->query('package_id');
+        $selectedPackageId = is_scalar($requestedPackage) && $packages->contains('id', (int) $requestedPackage)
+            ? (int) $requestedPackage : null;
 
-        return view('admin.client-packages.create', compact('initialClient', 'packages'));
+        return view('admin.client-packages.create', compact('initialClient', 'packages', 'selectedPackageId'));
     }
 
     public function store(Request $request, DeviceSessionManager $manager): RedirectResponse

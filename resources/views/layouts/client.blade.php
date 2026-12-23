@@ -15,8 +15,12 @@
     </header>
     <main class="page-content client-portal-content">
         <div class="client-portal-identity"><span>شماره پرونده</span><code dir="ltr">{{ $client->file_number }}</code></div>
-        @if(session('status'))<div class="alert alert-success" role="status"><span>✓</span><div>{{ session('status') }}</div></div>@endif
-        @if($errors->any())<div class="alert alert-error" role="alert"><span>!</span><div><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>@endif
+        @if(session('status'))<div class="alert alert-success" role="status"><span><x-icon name="check" /></span><div>{{ session('status') }}</div></div>
+@endif
+        @if($errors->any())<div class="alert alert-error" role="alert"><span><x-icon name="circle-alert" /></span><div><ul>
+@foreach($errors->all() as $error)<li>{{ $error }}</li>
+@endforeach</ul></div></div>
+@endif
         @yield('content')
     </main>
     <footer class="footer">ZeeDiet · اطلاعات نمایش‌داده‌شده فقط به پرونده متصل به این حساب تعلق دارد.</footer>

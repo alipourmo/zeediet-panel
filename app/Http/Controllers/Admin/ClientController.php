@@ -13,6 +13,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -48,7 +49,7 @@ class ClientController extends Controller
 
     public function create(): View
     {
-        return view('admin.clients.form', ['client' => new Client(), 'editing' => false]);
+        return view('admin.clients.form', ['client' => new Client(), 'editing' => false, 'profileExtended' => Schema::hasTable('client_documents')]);
     }
 
     public function store(Request $request, AuditLogger $audit): RedirectResponse
@@ -73,7 +74,10 @@ class ClientController extends Controller
             return $client;
         });
 
-        return redirect()->route('admin.clients.show', $client)->with('status', 'پرونده مراجع ساخته شد.');
+        return redirect()->route(
+            $request->user()->hasPermissionTo('clients.view') ? 'admin.clients.show' : 'admin.clients.create',
+            $request->user()->hasPermissionTo('clients.view') ? ['client' => $client] : []
+        )->with('status', 'پرونده مراجع ساخته شد.');
     }
 
     public function createPortalAccount(Client $client, Request $request, AuditLogger $audit): RedirectResponse
@@ -114,6 +118,39 @@ class ClientController extends Controller
     public function show(Client $client, Request $request): View
     {
         $viewer = $request->user();
+        $profileExtended = Schema::hasTable('client_documents');
+        $tabs = ['specs' => 'مشخصات', 'info' => 'اطلاعات'];
+        if ($viewer->hasPermissionTo('appointments.view')) {
+            $tabs['appointments'] = 'نوبت‌ها';
+        }
+        if ($viewer->hasPermissionTo('clients.notes.manage') || $viewer->hasPermissionTo('clients.view_sensitive') || $viewer->hasRole('admin')) {
+            $tabs['history'] = 'شرح حال';
+        }
+        if ($viewer->hasPermissionTo('assessments.view')) {
+            $tabs['assessments'] = 'آنالیزها';
+        }
+        if ($viewer->hasPermissionTo('clients.view_sensitive')) {
+            $tabs['labs'] = 'آزمایش‌ها';
+            $tabs['documents'] = 'مدارک';
+        }
+        if ($viewer->hasPermissionTo('nutrition_plans.view')) {
+            $tabs['plans'] = 'برنامه‌ها';
+        }
+        if ($viewer->hasPermissionTo('finance.view')) {
+            $tabs['invoices'] = 'پرداخت‌ها';
+        }
+        $tab = (string) $request->query('tab', 'specs');
+        abort_unless(isset($tabs[$tab]), 403);
+        $records = match ($tab) {
+            'appointments' => $client->appointments()->orderByDesc('appointment_date')->orderByDesc('start_time')->paginate(15)->withQueryString(),
+            'assessments' => \App\Models\BodyAssessment::where('client_id', $client->id)->latest('assessment_date')->paginate(15)->withQueryString(),
+            'plans' => \App\Models\NutritionPlan::where('client_id', $client->id)->latest()->paginate(15)->withQueryString(),
+            'invoices' => \App\Models\Invoice::where('client_id', $client->id)->latest()->paginate(15)->withQueryString(),
+            'labs', 'documents' => $profileExtended ? $client->documents()
+                ->where('category', $tab === 'labs' ? 'lab' : 'document')
+                ->latest()->paginate(15)->withQueryString() : null,
+            default => null,
+        };
         $notes = $client->notes()->with('author')->where(function (Builder $query) use ($viewer): void {
             $query->where('note_type', 'general');
             if ($viewer->hasPermissionTo('clients.view_sensitive')) {
@@ -127,15 +164,19 @@ class ClientController extends Controller
         })->latest()->paginate(10);
 
         return view('admin.clients.show', [
-            'client' => $client->load('user')->loadCount('appointments'),
+            'client' => $client->load(['user', 'creator'])->loadCount('appointments'),
             'notes' => $notes,
+            'tabs' => $tabs,
+            'tab' => $tab,
+            'records' => $records,
+            'profileExtended' => $profileExtended,
             'sensitiveNotes' => $viewer->hasPermissionTo('clients.view_sensitive'),
         ]);
     }
 
     public function edit(Client $client): View
     {
-        return view('admin.clients.form', ['client' => $client, 'editing' => true]);
+        return view('admin.clients.form', ['client' => $client, 'editing' => true, 'profileExtended' => Schema::hasTable('client_documents')]);
     }
 
     public function update(Client $client, Request $request, AuditLogger $audit): RedirectResponse
@@ -251,6 +292,16 @@ class ClientController extends Controller
             'birth_date' => ['nullable', 'date', 'before_or_equal:today'],
             'gender' => ['nullable', Rule::in(['male', 'female', 'other'])],
             'referral_source' => ['nullable', 'string', 'max:100'],
+            ...(Schema::hasTable('client_documents') ? [
+                'email' => ['nullable', 'email', 'max:255'],
+                'landline' => ['nullable', 'string', 'max:30'],
+                'passport' => ['nullable', 'string', 'max:50'],
+                'education' => ['nullable', 'string', 'max:100'],
+                'marital_status' => ['nullable', Rule::in(['single', 'married', 'other'])],
+                'occupation' => ['nullable', 'string', 'max:100'],
+                'city' => ['nullable', 'string', 'max:100'],
+                'address' => ['nullable', 'string', 'max:2000'],
+            ] : []),
             'status' => [$client ? 'required' : 'sometimes', Rule::in(['active', 'inactive', 'archived'])],
         ];
     }

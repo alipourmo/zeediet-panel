@@ -21,10 +21,12 @@
                     <input type="search" x-model="query" @input="search" autocomplete="off" placeholder="نام، موبایل یا شماره پرونده؛ حداقل دو نویسه">
                     <input type="hidden" name="client_id" :value="clientId">
                     <div class="picker-feedback" x-show="loading" x-cloak role="status">در حال جست‌وجو…</div><div class="picker-feedback picker-error" x-show="error" x-cloak x-text="error"></div>
-                    <div class="picker-results" x-show="results.length" x-cloak><template x-for="client in results" :key="client.id"><button type="button" class="picker-result" @click="choose(client)"><span><strong x-text="client.label"></strong><small><span x-text="client.file_number"></span><template x-if="client.mobile"><span> · <span x-text="client.mobile"></span></span></template></small></span><span>انتخاب ←</span></button></template></div>
+                    <div class="picker-results" x-show="results.length" x-cloak><template x-for="client in results" :key="client.id"><button type="button" class="picker-result" @click="choose(client)"><span><strong x-text="client.label"></strong><small><span x-text="client.file_number"></span><template x-if="client.mobile"><span> · <span x-text="client.mobile"></span></span></template></small></span><span>انتخاب <x-icon name="arrow-left" /></span></button></template></div>
                     <div class="picker-feedback" x-show="query.trim().length >= 2 && !loading && !error && results.length === 0 && !clientId" x-cloak>مراجع فعالی پیدا نشد.</div>
                 </div></div>
-                <div class="field"><label for="pdf_device_id">دستگاه</label><select id="pdf_device_id" name="device_id"><option value="">ثبت‌نشده</option>@foreach($devices as $device)<option value="{{ $device->id }}" @selected((string)old('device_id')===(string)$device->id)>{{ $device->name }}{{ $device->model ? ' — '.$device->model : '' }}</option>@endforeach</select></div>
+                <div class="field"><label for="pdf_device_id">دستگاه</label><select id="pdf_device_id" name="device_id"><option value="">ثبت‌نشده</option>
+@foreach($devices as $device)<option value="{{ $device->id }}" @selected((string)old('device_id')===(string)$device->id)>{{ $device->name }}{{ $device->model ? ' — '.$device->model : '' }}</option>
+@endforeach</select></div>
                 <div class="field"><label for="report_pdf">فایل PDF گزارش <span class="required">*</span></label><input id="report_pdf" name="report_pdf" type="file" accept="application/pdf,.pdf" required></div>
             </div>
             <button class="button button-secondary" type="submit">استخراج و پیش‌نمایش مقادیر</button>
@@ -37,11 +39,15 @@
                 <input type="search" x-model="query" @input="search" autocomplete="off" placeholder="نام، موبایل یا شماره پرونده؛ حداقل دو نویسه">
                 <input type="hidden" name="client_id" :value="clientId">
                 <div class="picker-feedback" x-show="loading" x-cloak role="status">در حال جست‌وجو…</div><div class="picker-feedback picker-error" x-show="error" x-cloak x-text="error"></div>
-                <div class="picker-results" x-show="results.length" x-cloak><template x-for="client in results" :key="client.id"><button type="button" class="picker-result" @click="choose(client)"><span><strong x-text="client.label"></strong><small><span x-text="client.file_number"></span><template x-if="client.mobile"><span> · <span x-text="client.mobile"></span></span></template></small></span><span>انتخاب ←</span></button></template></div>
+                <div class="picker-results" x-show="results.length" x-cloak><template x-for="client in results" :key="client.id"><button type="button" class="picker-result" @click="choose(client)"><span><strong x-text="client.label"></strong><small><span x-text="client.file_number"></span><template x-if="client.mobile"><span> · <span x-text="client.mobile"></span></span></template></small></span><span>انتخاب <x-icon name="arrow-left" /></span></button></template></div>
                 <div class="picker-feedback" x-show="query.trim().length >= 2 && !loading && !error && results.length === 0 && !clientId" x-cloak>مراجع فعالی پیدا نشد.</div>
             </div></div>
             <div class="field"><label for="assessment_date">زمان اندازه‌گیری <span class="required">*</span></label><input id="assessment_date" name="assessment_date" type="datetime-local" dir="ltr" value="{{ old('assessment_date', now()->format('Y-m-d\TH:i')) }}" required></div>
-            <div class="field"><label for="device_id">دستگاه <span class="muted">(اختیاری)</span></label><select id="device_id" name="device_id"><option value="">ثبت‌نشده</option>@foreach($devices as $device)<option value="{{ $device->id }}" @selected((string)old('device_id')===(string)$device->id)>{{ $device->name }}{{ $device->model ? ' — '.$device->model : '' }}</option>@endforeach</select>@if($devices->isEmpty())<small class="field-hint">دستگاه بادی آنالیز ثبت نشده؛ می‌توانید گزارش دستی ثبت کنید.</small>@endif</div>
+            <div class="field"><label for="device_id">دستگاه <span class="muted">(اختیاری)</span></label><select id="device_id" name="device_id"><option value="">ثبت‌نشده</option>
+@foreach($devices as $device)<option value="{{ $device->id }}" @selected((string)old('device_id')===(string)$device->id)>{{ $device->name }}{{ $device->model ? ' — '.$device->model : '' }}</option>
+@endforeach</select>
+@if($devices->isEmpty())<small class="field-hint">دستگاه بادی آنالیز ثبت نشده؛ می‌توانید گزارش دستی ثبت کنید.</small>
+@endif</div>
             <div class="field"><label for="height_cm">قد زمان اندازه‌گیری، سانتی‌متر</label><input id="height_cm" name="height_cm" type="number" min="1" max="999" step="0.01" value="{{ old('height_cm') }}"></div>
             <div class="field"><label for="body_score">امتیاز کلی دستگاه</label><input id="body_score" name="body_score" type="number" min="0" max="999" step="0.01" value="{{ old('body_score') }}"></div>
             <div class="field"><label for="target_weight_kg">وزن هدف پیشنهادی، کیلوگرم</label><input id="target_weight_kg" name="target_weight_kg" type="number" min="0" max="999" step="0.01" value="{{ old('target_weight_kg') }}"></div>
@@ -55,8 +61,11 @@
                 @php($groupMetrics=collect(config('body_metrics.metrics'))->filter(fn ($metric) => $metric['group']===$groupCode))
                 <details class="metric-group" @if(session('pdf_import_summary')||$groupCode==='composition'||$groupCode==='composition_share'||$groupCode==='obesity')open @endif><summary>{{ $groupLabel }} <span>{{ $groupMetrics->count() }} شاخص ممکن</span></summary><div class="metric-grid">
                     @foreach($groupMetrics as $code=>$metric)
-                        <div class="metric-card"><label for="metric-{{ $code }}">{{ $metric['label'] }} @if($metric['unit'])<small>({{ $metric['unit'] }})</small>@endif</label>
-                            @if(($metric['type']??'numeric')==='text')<input id="metric-{{ $code }}" name="text_measurements[{{ $code }}]" maxlength="200" value="{{ old('text_measurements.'.$code) }}" placeholder="متن گزارش دستگاه">@else<input id="metric-{{ $code }}" name="measurements[{{ $code }}]" type="number" min="0" step="0.0001" value="{{ old('measurements.'.$code) }}" placeholder="در صورت وجود">@endif
+                        <div class="metric-card"><label for="metric-{{ $code }}">{{ $metric['label'] }} @if($metric['unit'])<small>({{ $metric['unit'] }})</small>
+@endif</label>
+                            @if(($metric['type']??'numeric')==='text')<input id="metric-{{ $code }}" name="text_measurements[{{ $code }}]" maxlength="200" value="{{ old('text_measurements.'.$code) }}" placeholder="متن گزارش دستگاه">
+@else<input id="metric-{{ $code }}" name="measurements[{{ $code }}]" type="number" min="0" step="0.0001" value="{{ old('measurements.'.$code) }}" placeholder="در صورت وجود">
+@endif
                             <details class="metric-reference" @if(session('pdf_import_summary'))open @endif><summary>بازه مرجع و ارزیابی (اختیاری)</summary><div class="reference-fields"><input aria-label="حداقل مرجع" type="number" min="0" step="0.0001" name="reference_min[{{ $code }}]" value="{{ old('reference_min.'.$code) }}" placeholder="حداقل"><input aria-label="حداکثر مرجع" type="number" min="0" step="0.0001" name="reference_max[{{ $code }}]" value="{{ old('reference_max.'.$code) }}" placeholder="حداکثر"><input aria-label="ارزیابی دستگاه" type="text" maxlength="50" name="evaluation[{{ $code }}]" value="{{ old('evaluation.'.$code) }}" placeholder="مثلاً استاندارد"></div></details>
                         </div>
                     @endforeach

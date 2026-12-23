@@ -32,7 +32,7 @@ return new class extends Migration
 
         Schema::create('body_measurements', function (Blueprint $table): void {
             $table->id();
-            $table->foreignId('assessment_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('assessment_id')->constrained('body_assessments')->cascadeOnDelete();
             $table->string('metric_code', 80);
             $table->string('label_snapshot', 150);
             $table->string('measurement_group', 50)->nullable();
@@ -47,7 +47,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('display_order')->nullable();
             $table->timestamps();
             $table->unique(['assessment_id', 'metric_code']);
-            $table->index(['assessment_id', 'measurement_group', 'body_region']);
+            $table->index(['assessment_id', 'measurement_group', 'body_region'], 'body_measurements_group_region_idx');
         });
 
         Schema::create('assessment_approvals', function (Blueprint $table): void {

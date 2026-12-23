@@ -10,29 +10,49 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PackageController extends Controller
 {
     public function index(Request $request): View
     {
-        $status = (string) $request->query('status', 'active');
-        $search = trim((string) $request->query('q', ''));
-        $request->validate([
+        $filters = $request->validate([
             'status' => ['nullable', Rule::in(['active', 'inactive', 'all'])],
             'q' => ['nullable', 'string', 'max:100'],
         ]);
+        $status = $filters['status'] ?? 'active';
+        $search = trim($filters['q'] ?? '');
         $packages = Package::query()->with('services')->withCount('clientPackages')
             ->when($status !== 'all', fn (Builder $query) => $query->where('is_active', $status === 'active'))
-            ->when($search !== '', fn (Builder $query) => $query->where('name', 'like', '%'.$search.'%'))
+            ->when($search !== '', fn (Builder $query) => $query->where(function (Builder $match) use ($search): void {
+                $match->where('name', 'like', '%'.$search.'%')
+                    ->orWhereHas('services', fn (Builder $service) => $service->where('name', 'like', '%'.$search.'%'));
+            }))
             ->orderBy('name')->paginate(15)->withQueryString();
 
-        return view('admin.packages.index', compact('packages', 'status', 'search'));
+        $summary = [
+            'active' => Package::where('is_active', true)->count(),
+            'inactive' => Package::where('is_active', false)->count(),
+            'assignments' => \App\Models\ClientPackage::where('status', 'active')->count(),
+        ];
+
+        return view('admin.packages.index', compact('packages', 'status', 'search', 'summary'));
+    }
+
+    public function show(Package $package): View
+    {
+        $package->load('services.category');
+        $assignments = $package->clientPackages()->with('client')
+            ->withSum('transactions', 'sessions')
+            ->orderByDesc('created_at')->paginate(15)->withQueryString();
+
+        return view('admin.packages.show', compact('package', 'assignments'));
     }
 
     public function create(): View
     {
-        $services = Service::where('is_active', true)->orderBy('name')->get();
+        $services = Service::with('category')->where('is_active', true)->orderBy('name')->get();
 
         return view('admin.packages.form', ['package' => null, 'services' => $services, 'editing' => false]);
     }
@@ -69,7 +89,7 @@ class PackageController extends Controller
     public function edit(Package $package): View
     {
         abort_if($package->clientPackages()->exists(), 422, 'بسته دارای Snapshot مراجع است و قابل ویرایش نیست.');
-        $services = Service::query()->where('is_active', true)
+        $services = Service::query()->with('category')->where('is_active', true)
             ->orWhereHas('packages', fn (Builder $query) => $query->whereKey($package->id))
             ->orderBy('name')->get();
         $package->load('services');

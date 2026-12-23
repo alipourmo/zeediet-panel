@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -21,7 +22,7 @@ class ServiceController extends Controller
 
     public function index(): View
     {
-        $services = Service::with(['category.parent', 'bodyRegions', 'prices' => fn (Builder $query) => $this->currentPriceQuery($query)])
+        $services = Service::with(['category.parent', 'bodyRegions', 'prices' => fn ($relation) => $this->currentPriceQuery($relation->getQuery())])
             ->orderBy('name')->paginate(20);
 
         return view('admin.services.index', compact('services') + [
@@ -94,6 +95,7 @@ class ServiceController extends Controller
 
         return view('admin.services.form', compact('service', 'currentPrice') + [
             'editing' => true,
+            'serviceReferences' => $this->references($service),
             'categories' => $this->categories(),
             'bodyRegions' => BodyRegion::orderBy('sort_order')->orderBy('name')->get(),
             'serviceTypes' => Service::TYPES,
@@ -164,6 +166,43 @@ class ServiceController extends Controller
         });
 
         return back()->with('status', $service->is_active ? 'خدمت فعال شد.' : 'خدمت غیرفعال شد.');
+    }
+
+    public function destroy(Service $service, AuditLogger $audit): RedirectResponse
+    {
+        DB::transaction(function () use ($service, $audit): void {
+            $locked = Service::whereKey($service->id)->lockForUpdate()->firstOrFail();
+            if ($this->references($locked) !== []) {
+                throw ValidationException::withMessages([
+                    'service_delete' => 'این خدمت در نوبت، دستگاه، بسته یا جلسه استفاده شده است. برای حفظ سوابق آن را غیرفعال کنید.',
+                ]);
+            }
+
+            $audit->record('services.deleted', $locked, [
+                'name' => $locked->name,
+                'code' => $locked->code,
+                'category_id' => $locked->category_id,
+                'service_type' => $locked->service_type,
+                'is_active' => $locked->is_active,
+                'prices' => $locked->prices()->get(['price', 'effective_from', 'effective_to'])->toArray(),
+            ]);
+            $locked->delete();
+        });
+
+        return redirect()->route('admin.services.index')->with('status', 'خدمت حذف شد.');
+    }
+
+    private function references(Service $service): array
+    {
+        $tables = [
+            'appointment_services' => 'نوبت‌ها',
+            'device_services' => 'دستگاه‌ها',
+            'package_services' => 'بسته‌ها',
+            'device_sessions' => 'جلسات دستگاه',
+        ];
+
+        return array_filter($tables, fn (string $label, string $table): bool =>
+            DB::table($table)->where('service_id', $service->id)->exists(), ARRAY_FILTER_USE_BOTH);
     }
 
     private function rules(?Service $service = null): array

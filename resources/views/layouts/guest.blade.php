@@ -12,8 +12,12 @@
     <div class="loading-overlay" x-cloak x-show="isSubmitting" x-transition.opacity role="status" aria-live="polite"><span class="loading-spinner"></span><span>در حال پردازش…</span></div>
     <main class="guest-card">
         <div class="guest-brand"><img src="{{ asset('images/zee-logo-en.png') }}" alt="ZeeDiet Nutrition Clinic" class="guest-wordmark"><span>مدیریت هوشمند کلینیک</span></div>
-        @if(session('status'))<div class="alert alert-success" role="status">{{ session('status') }}</div>@endif
-        @if($errors->any())<div class="alert alert-error" role="alert"><ul>@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
+        @if(session('status'))<div class="alert alert-success" role="status">{{ session('status') }}</div>
+@endif
+        @if($errors->any())<div class="alert alert-error" role="alert"><ul>
+@foreach($errors->all() as $error)<li>{{ $error }}</li>
+@endforeach</ul></div>
+@endif
         @yield('content')
         <p class="guest-footnote">دسترسی فقط برای کاربران ایجادشده توسط مدیر</p>
     </main>

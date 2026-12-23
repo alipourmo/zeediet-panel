@@ -8,8 +8,12 @@
             <h2>افزودن دسته</h2>
             <form method="POST" action="{{ route('admin.service-categories.store') }}" class="form-stack">@csrf
                 <div class="field"><label for="name">نام دسته / زیردسته <span class="required">*</span></label><input id="name" name="name" value="{{ old('name') }}" maxlength="100" required></div>
-                <div class="field"><label for="parent_id">دسته بالادستی</label><select id="parent_id" name="parent_id"><option value="">بدون والد (دسته اصلی)</option>@foreach($parents as $parent)<option value="{{ $parent->id }}" @selected((string)old('parent_id')===(string)$parent->id)>{{ $parent->name }}</option>@endforeach</select><small class="field-hint">زیردسته فقط می‌تواند زیر یک دسته اصلی قرار بگیرد.</small></div>
-                <div class="field"><label for="appointment_resource">منبع زمان‌بندی <span class="required">*</span></label><select id="appointment_resource" name="appointment_resource" required><option value="">انتخاب کنید</option>@foreach($appointmentResources as $code=>$label)<option value="{{ $code }}" @selected(old('appointment_resource')===$code)>{{ $label }}</option>@endforeach</select></div>
+                <div class="field"><label for="parent_id">دسته بالادستی</label><select id="parent_id" name="parent_id"><option value="">بدون والد (دسته اصلی)</option>
+@foreach($parents as $parent)<option value="{{ $parent->id }}" @selected((string)old('parent_id')===(string)$parent->id)>{{ $parent->name }}</option>
+@endforeach</select><small class="field-hint">زیردسته فقط می‌تواند زیر یک دسته اصلی قرار بگیرد.</small></div>
+                <div class="field"><label for="appointment_resource">منبع زمان‌بندی <span class="required">*</span></label><select id="appointment_resource" name="appointment_resource" required><option value="">انتخاب کنید</option>
+@foreach($appointmentResources as $code=>$label)<option value="{{ $code }}" @selected(old('appointment_resource')===$code)>{{ $label }}</option>
+@endforeach</select></div>
                 <div class="field"><label for="sort_order">ترتیب نمایش</label><input id="sort_order" name="sort_order" type="number" min="0" max="65535" value="{{ old('sort_order', 0) }}"></div>
                 <button class="button button-primary" type="submit">ثبت دسته</button>
             </form>

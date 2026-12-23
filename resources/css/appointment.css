@@ -1,0 +1,158 @@
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-latin-400-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-latin-600-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-latin-700-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-latin-800-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-arabic-400-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-arabic-600-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-arabic-700-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Vazirmatn;
+    src: url('../fonts/vazirmatn/vazirmatn-arabic-800-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+}
+.appointment-editor {
+    max-width: 1080px;
+    margin-inline: auto;
+    font-size: 15px;
+    line-height: 1.85;
+    text-align: start;
+}
+.appointment-editor .page-header { margin-bottom: 24px; }
+.appointment-editor .page-header h1 { font-size: 28px; }
+.appointment-editor .appointment-section {
+    padding: 24px;
+    margin-bottom: 18px;
+    overflow: visible;
+}
+.appointment-editor .appointment-section h2 {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin: 0 0 12px;
+    color: var(--ink);
+}
+.appointment-editor .section-description {
+    color: #59606c;
+    font-size: 14px;
+    margin: -5px 0 18px;
+}
+.appointment-editor .appointment-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 20px;
+}
+.appointment-editor .field { gap: 8px; }
+.appointment-editor .field label { font-size: 15px; font-weight: 600; }
+.appointment-editor input:not([type=checkbox]):not([type=hidden]),
+.appointment-editor select,
+.appointment-editor textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 13px;
+    border: 1px solid #d5d9e1;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+}
+.appointment-editor input:focus,
+.appointment-editor select:focus,
+.appointment-editor textarea:focus {
+    outline: 2px solid #ef8999;
+    outline-offset: 1px;
+}
+.appointment-editor .field-hint,
+.appointment-editor .service-choice small {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #59606c;
+}
+.appointment-editor .service-choices { display: block; }
+.appointment-editor .appointment-service-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    margin-top: 12px;
+    padding: 4px;
+    scrollbar-gutter: stable;
+}
+.appointment-editor .service-choice {
+    min-width: 0;
+    padding: 12px;
+    align-items: flex-start;
+    background: #fff;
+}
+.appointment-editor .service-choice input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+    margin-top: 5px;
+}
+.appointment-editor .service-choice-content { min-width: 0; overflow-wrap: anywhere; }
+.appointment-editor .service-choice strong { font-size: 15px; line-height: 1.7; }
+.appointment-editor .service-choice:has(input:checked) { background: #fff1f4; border-color: #e85a72; }
+.appointment-editor .picker-result { font-size: 15px; }
+.appointment-editor .picker-result small { font-size: 13px; }
+.appointment-editor .appointment-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0 24px;
+}
+@media (max-width: 600px) {
+    .appointment-editor .appointment-section { padding: 16px; }
+    .appointment-editor .appointment-service-list { grid-template-columns: 1fr; }
+    .appointment-editor .appointment-submit { flex-wrap: wrap; }
+}

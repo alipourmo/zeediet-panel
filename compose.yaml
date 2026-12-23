@@ -1,0 +1,41 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    env_file: .env.docker
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - .:/app
+      - ./vendor:/app/vendor:ro
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: zeediet
+      MYSQL_USER: zeediet
+      MYSQL_PASSWORD: zeediet_dev
+      MYSQL_ROOT_PASSWORD: zeediet_root_dev
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-pzeediet_root_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  vite:
+    image: docker.arvancloud.ir/library/node:22-alpine
+    working_dir: /app
+    command: sh -c '[ -x node_modules/.bin/vite ] || npm ci --no-audit --no-fund; npm run dev -- --host 0.0.0.0'
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+volumes:
+  mysql_data:
+  vendor:
+  node_modules:

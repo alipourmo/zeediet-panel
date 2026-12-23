@@ -15,6 +15,7 @@ class Client extends Model
     protected $fillable = [
         'user_id', 'file_number', 'first_name', 'last_name', 'mobile', 'national_code',
         'birth_date', 'gender', 'registration_date', 'referral_source', 'status', 'created_by',
+        'email', 'landline', 'passport', 'education', 'marital_status', 'occupation', 'city', 'address',
     ];
 
     protected function casts(): array
@@ -50,5 +51,10 @@ class Client extends Model
     public function consents(): HasMany
     {
         return $this->hasMany(ClientConsent::class);
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(ClientDocument::class);
     }
 }

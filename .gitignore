@@ -7,6 +7,7 @@
 /.env
 /.env.*
 !/.env.example
+!/.env.docker.example
 /vendor
 /node_modules
 /public/build
@@ -20,8 +21,11 @@
 !/storage/framework/sessions/.gitkeep
 /storage/framework/views/**
 !/storage/framework/views/.gitkeep
+/storage/framework/testing/**
 /storage/logs/**
 !/storage/logs/.gitkeep
 /bootstrap/cache/*.php
 .DS_Store
 Thumbs.db
+
+.env.docker
