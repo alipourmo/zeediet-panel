@@ -1,5 +1,7 @@
 # ZeeDiet Smart Clinic
 
+SMS administration, scheduling, provider configuration and deployment instructions are in [docs/09-sms-management.md](docs/09-sms-management.md). Sending is disabled until an administrator configures and enables it.
+
 سامانه مدیریت کلینیک تغذیه، راست‌چین و مبتنی بر Laravel به‌صورت Modular Monolith.
 
 ## وضعیت توسعه

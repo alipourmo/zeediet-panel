@@ -19,5 +19,6 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        $exceptions->dontFlash(['credentials']);
         // Framework defaults are retained; production error details are controlled by APP_DEBUG=false.
     })->create();

@@ -28,7 +28,7 @@
 @can('appointments.create')<a class="button button-primary" href="{{ route('admin.appointments.create') }}">ثبت نوبت</a>
 @endcan</div>
         @else<div class="table-wrap"><table><thead><tr><th>زمان</th><th>مراجع</th><th>خدمت</th><th>دستگاه / مسئول</th><th>وضعیت</th><th>عملیات</th></tr></thead><tbody>
-            @foreach($appointments as $appointment)<tr><td data-label="زمان"><strong>{{ $appointment->start_time }}</strong><small class="table-sub"><span x-data="jalaliDateLabel(@js($appointment->appointment_date->format('Y-m-d')), @js(config('app.timezone')))" x-text="label">{{ $appointment->appointment_date->format('Y-m-d') }}</span> · تا {{ $appointment->end_time }}</small></td><td data-label="مراجع">
+            @foreach($appointments as $appointment)<tr><td data-label="زمان"><strong>{{ $appointment->formattedStartTime() }}</strong><small class="table-sub"><span x-data="jalaliDateLabel(@js($appointment->appointment_date->format('Y-m-d')), @js(config('app.timezone')))" x-text="label">{{ $appointment->appointment_date->format('Y-m-d') }}</span> · تا {{ $appointment->formattedEndTime() }}</small></td><td data-label="مراجع">
 @if($canViewClientMobile)<a class="table-link" href="{{ route('admin.clients.show', $appointment->client) }}">{{ $appointment->client->full_name }}</a>
 @else{{ $appointment->client->full_name }}
 @endif

@@ -1,0 +1,10 @@
+.sms-nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.sms-section{margin-bottom:16px}
+.sms-section summary{cursor:pointer;font-weight:700}
+.sms-form{margin-top:14px}
+.sms-form .field label{display:flex;flex-direction:column;gap:7px;min-width:0}
+.sms-form textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}
+.sms-charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.sms-charts h2,.sms-section h2{font-size:16px;margin:0 0 12px}
+.sms-bar-row{display:grid;grid-template-columns:minmax(65px,1fr) minmax(40px,2fr) auto;align-items:center;gap:8px;margin:9px 0;font-size:12px}
+.sms-bar{height:9px;border-radius:8px;background:linear-gradient(to left,var(--primary) var(--width),var(--line) var(--width))}

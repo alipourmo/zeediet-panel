@@ -42,7 +42,7 @@
                                 @if($period === 'week')
                                     <td data-label="تاریخ"><span x-data="jalaliDateLabel(@js($appointment->appointment_date->format('Y-m-d')), @js(config('app.timezone')))" x-text="label">{{ $appointment->appointment_date->format('Y-m-d') }}</span></td>
                                 @endif
-                                <td data-label="ساعت">{{ substr($appointment->start_time, 0, 5) }}</td>
+                                <td data-label="ساعت">{{ $appointment->formattedStartTime() }}</td>
                                 <td data-label="مراجع">{{ $appointment->client->full_name }}<small class="table-sub">{{ $appointment->client->file_number }}</small></td>
                                 <td data-label="خدمت">{{ $appointment->services->pluck('name')->join('، ') ?: '—' }}</td>
                                 <td data-label="وضعیت">{{ ['pending'=>'در انتظار','confirmed'=>'تأییدشده','checked_in'=>'پذیرش‌شده','in_progress'=>'در حال انجام','completed'=>'انجام‌شده'][$appointment->status] ?? $appointment->status }}</td>

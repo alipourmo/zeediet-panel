@@ -5,8 +5,8 @@ namespace App\Providers;
 use App\Console\Commands\CreateAdmin;
 use App\Contracts\SmsGateway;
 use App\Models\User;
-use App\Services\Sms\MeliPayamakSmsGateway;
-use RuntimeException;
+use App\Services\AppointmentTimeDisplay;
+use App\Services\Sms\SmsGatewayFactory;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -14,20 +14,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(SmsGateway::class, function ($app): SmsGateway {
-            if (config('sms.driver') !== 'melipayamak') {
-                throw new RuntimeException('درگاه پیامک فعال نشده است.');
-            }
+        $this->app->scoped(AppointmentTimeDisplay::class);
 
-            $settings = config('sms.melipayamak');
-
-            return new MeliPayamakSmsGateway(
-                (string) ($settings['username'] ?? ''),
-                (string) ($settings['password'] ?? ''),
-                (string) ($settings['from'] ?? ''),
-                max(1, (int) ($settings['timeout'] ?? 10)),
-            );
-        });
+        $this->app->bind(SmsGateway::class, fn ($app): SmsGateway => $app->make(SmsGatewayFactory::class)->legacy());
     }
 
     public function boot(): void

@@ -1,6 +1,14 @@
 <?php
 
 return [
+    ['label' => 'داشبورد پیامک', 'route' => 'admin.sms.dashboard', 'permission' => 'sms.view', 'icon' => 'layout-dashboard', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'درگاه‌های پیامک', 'route' => 'admin.sms.providers', 'permission' => 'sms.manage', 'icon' => 'settings', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'قوانین خودکار', 'route' => 'admin.sms.rules', 'permission' => 'sms.manage', 'icon' => 'refresh-cw', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'پیام‌های زمان‌بندی‌شده', 'route' => 'admin.sms.scheduled', 'permission' => 'sms.view', 'icon' => 'clock-3', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'قالب‌های پیامک', 'route' => 'admin.sms.templates', 'permission' => 'sms.manage', 'icon' => 'clipboard-list', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'ارسال دستی و گروهی', 'route' => 'admin.sms.compose', 'permission' => 'sms.send', 'icon' => 'plus', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'تاریخچه و گزارش تحویل', 'route' => 'admin.sms.history', 'permission' => 'sms.view', 'icon' => 'receipt-text', 'group' => 'مدیریت پیامک‌ها'],
+    ['label' => 'تنظیمات پیامک', 'route' => 'admin.sms.settings', 'permission' => 'sms.manage', 'icon' => 'settings', 'group' => 'مدیریت پیامک‌ها'],
     ['label' => 'داشبورد', 'route' => 'admin.dashboard', 'permission' => 'dashboard.view', 'icon' => 'layout-dashboard', 'group' => 'نمای کلی'],
     ['label' => 'نوبت‌ها', 'route' => 'admin.appointments.index', 'permission' => 'appointments.view', 'icon' => 'calendar-days', 'group' => 'عملیات'],
     ['label' => 'مراجعان', 'route' => 'admin.clients.index', 'permission' => 'clients.view', 'icon' => 'users-round', 'group' => 'عملیات'],

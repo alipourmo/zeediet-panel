@@ -46,6 +46,7 @@ Route::middleware('auth')->group(function (): void {
     });
 
     Route::middleware('account.ready')->prefix('admin')->name('admin.')->group(function (): void {
+        require __DIR__.'/sms.php';
         Route::get('/', DashboardController::class)->middleware('permission:dashboard.view')->name('dashboard');
 
         Route::middleware('permission:users.manage')->group(function (): void {

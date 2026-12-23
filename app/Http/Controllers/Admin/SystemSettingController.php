@@ -14,7 +14,7 @@ use Illuminate\View\View;
 
 class SystemSettingController extends Controller
 {
-    private const EDITABLE = ['clinic_name', 'clinic_phone', 'clinic_address'];
+    private const EDITABLE = ['clinic_name', 'clinic_phone', 'clinic_address', 'appointment_time_format'];
 
     public function edit(AppointmentSchedule $schedule): View
     {
@@ -32,6 +32,7 @@ class SystemSettingController extends Controller
             'clinic_name' => ['required', 'string', 'max:150'],
             'clinic_phone' => ['nullable', 'string', 'max:30'],
             'clinic_address' => ['nullable', 'string', 'max:1000'],
+            'appointment_time_format' => ['required', 'string', 'in:H:i,H:i:s'],
             'appointment_hours' => ['required', 'array:saturday,sunday,monday,tuesday,wednesday,thursday,friday'],
         ];
         foreach (AppointmentSchedule::DAYS as $day => $meta) {
@@ -77,7 +78,7 @@ class SystemSettingController extends Controller
             foreach ($data as $key => $value) {
                 SystemSetting::updateOrCreate(
                     ['key' => $key],
-                    ['value' => $value, 'value_type' => 'string', 'group' => 'clinic', 'is_public' => $key === 'clinic_name', 'updated_by' => $request->user()->id],
+                    ['value' => $value, 'value_type' => 'string', 'group' => $key === 'appointment_time_format' ? 'appointments' : 'clinic', 'is_public' => $key === 'clinic_name', 'updated_by' => $request->user()->id],
                 );
             }
             $encodedHours = json_encode($hours, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);

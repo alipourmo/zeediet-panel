@@ -140,7 +140,7 @@
             @forelse($records as $record)
                 <div class="record-list-row">
                     @if($tab === 'appointments')
-                        <span><bdi>{{ $record->appointment_date?->format('Y-m-d') }} · {{ $record->start_time }}</bdi></span>
+                        <span><bdi>{{ $record->appointment_date?->format('Y-m-d') }} · {{ $record->formattedStartTime() }}</bdi></span>
                         <a class="button button-secondary button-sm" href="{{ route('admin.appointments.show', $record) }}">مشاهده</a>
                     @elseif($tab === 'assessments')
                         <span><bdi>{{ $record->assessment_date?->format('Y-m-d') }}</bdi> · {{ $record->status }}</span>

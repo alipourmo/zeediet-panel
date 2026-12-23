@@ -24,6 +24,9 @@ class CoreSeeder extends Seeder
         }
 
         $permissions = [
+            'sms.view' => ['مشاهده پیامک‌ها', 'sms'],
+            'sms.send' => ['ارسال و لغو پیامک', 'sms'],
+            'sms.manage' => ['مدیریت پیامک و رضایت', 'sms'],
             'dashboard.view' => ['مشاهده داشبورد', 'dashboard'],
             'users.manage' => ['مدیریت کاربران', 'users'],
             'roles.manage' => ['مدیریت نقشها و مجوزها', 'roles'],

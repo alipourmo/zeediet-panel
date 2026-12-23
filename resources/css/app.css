@@ -40,3 +40,53 @@
 .appointment-hours-settings{margin-top:25px;padding-top:20px;border-top:1px solid var(--line)}.appointment-hours-settings h2{font-size:16px;margin:0}.appointment-hours-settings>p{margin:5px 0 18px}.appointment-hours-day{margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:12px}.appointment-hours-day legend{padding:0 8px;font-size:12px;font-weight:800;color:var(--deep)}.appointment-hours-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.appointment-hours-slot{display:grid;grid-template-columns:1fr auto 100px 100px;align-items:center;gap:10px;padding:10px;border-radius:9px;background:#fafafb}.appointment-hours-slot>strong{font-size:11px}.appointment-hours-slot .field{gap:4px}.appointment-hours-slot .field span{color:var(--muted);font-size:10px}.appointment-hours-slot .field input{padding:7px}.appointment-hours-slot .checkbox-row{white-space:nowrap}@media(max-width:760px){.appointment-hours-groups{grid-template-columns:1fr}.appointment-hours-slot{grid-template-columns:1fr auto 1fr 1fr}}
 .calendar-toolbar{display:flex;align-items:center;justify-content:center;gap:12px;padding:14px;margin-bottom:16px}.calendar-week-label{min-width:240px;text-align:center;font-size:12px}.appointment-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:start}.calendar-day{min-width:0;min-height:260px;padding:11px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.calendar-day-today{border-color:#f3a0ad;box-shadow:0 0 0 2px rgba(238,71,94,.08)}.calendar-day-closed{background:#fafafb;color:#777}.calendar-day-header{display:flex;flex-direction:column;gap:3px;padding-bottom:9px;border-bottom:1px solid var(--line)}.calendar-day-header>div{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.calendar-day-header .badge{font-size:9px;padding:2px 6px}.calendar-jalali-date{font-size:11px;font-weight:800}.calendar-day-header>small{font-size:9px;color:var(--muted)}.calendar-hours{display:flex;flex-direction:column;gap:3px;min-height:39px;padding:7px 0;color:var(--muted);font-size:9px}.calendar-add{display:block;padding:6px;margin:2px 0 8px;text-align:center;border:1px dashed #e6b2bb;border-radius:7px;color:var(--deep);font-size:9px}.calendar-add:hover{background:#fff6f7}.calendar-events{display:flex;flex-direction:column;gap:7px}.calendar-event{display:flex;flex-direction:column;gap:3px;padding:8px;border-right:3px solid #9b9da4;border-radius:7px;background:#f7f7f8;font-size:9px;overflow-wrap:anywhere}.calendar-event strong{font-size:10px;color:var(--deep)}.calendar-event span{font-size:10px;font-weight:700}.calendar-event small{color:var(--muted);line-height:1.45}.calendar-event em{font-style:normal;font-size:8px;color:#686a73}.calendar-event-pending{border-right-color:#da9c24;background:#fffaf0}.calendar-event-confirmed,.calendar-event-checked_in{border-right-color:#19966a;background:#f1fbf6}.calendar-event-in_progress{border-right-color:#3d82cf;background:#f2f8ff}.calendar-event-completed{border-right-color:#747984;background:#f5f5f6}.calendar-event-cancelled,.calendar-event-no_show{border-right-color:#c34253;background:#fff4f5}.calendar-empty{padding:10px 2px;color:#9a9ca3;font-size:9px;text-align:center}.calendar-toolbar .button{white-space:nowrap}@media(max-width:1100px){.appointment-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:760px){.appointment-calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar-toolbar{flex-wrap:wrap}.calendar-week-label{order:-1;flex-basis:100%}}@media(max-width:460px){.appointment-calendar{grid-template-columns:1fr}.calendar-toolbar .button{flex:1}}
 .service-catalog-search{grid-column:1/-1;width:100%;min-height:40px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.field input[type="checkbox"],
+.field input[type="radio"],
+.role-option input[type="checkbox"],
+.permission-item input[type="checkbox"],
+.checkbox-row input[type="checkbox"] {
+    appearance: auto;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    padding: 0;
+    margin: 3px 0 0;
+    accent-color: var(--primary);
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.field input[type="checkbox"]:focus-visible,
+.field input[type="radio"]:focus-visible,
+.role-option input:focus-visible,
+.permission-item input:focus-visible,
+.checkbox-row input:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    box-shadow: none;
+}
+
+.role-option, .permission-item {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.role-option > span, .permission-item > span {
+    min-width: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+
+.role-option strong, .permission-item strong {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.role-option small, .permission-item small {
+    font-size: 11px;
+    line-height: 1.8;
+}

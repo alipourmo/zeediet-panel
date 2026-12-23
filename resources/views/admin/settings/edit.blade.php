@@ -10,6 +10,10 @@
             <div class="field field-full"><label for="clinic_address">نشانی</label><textarea id="clinic_address" name="clinic_address" rows="3" maxlength="1000">{{ old('clinic_address', $settings['clinic_address'] ?? '') }}</textarea></div>
             <div class="field"><label>واحد پول</label><div class="static-value">تومان <span class="badge badge-neutral">مقدار تأییدشده</span></div><small class="field-hint">برای جلوگیری از ابهام در سوابق مالی، از این صفحه قابل تغییر نیست.</small></div>
             <div class="field"><label>منطقه زمانی کلینیک</label><div class="static-value" dir="ltr">{{ config('app.timezone') }}</div><small class="field-hint">ساعات نوبت بر اساس زمان محلی تهران تفسیر می‌شوند.</small></div>
+            <div class="field"><label for="appointment_time_format">قالب نمایش ساعت نوبت</label><select id="appointment_time_format" name="appointment_time_format">
+                <option value="H:i" @selected(old('appointment_time_format', $settings['appointment_time_format'] ?? 'H:i') === 'H:i')>ساعت و دقیقه (16:00)</option>
+                <option value="H:i:s" @selected(old('appointment_time_format', $settings['appointment_time_format'] ?? 'H:i') === 'H:i:s')>ساعت، دقیقه و ثانیه (16:00:00)</option>
+            </select><small class="field-hint">این گزینه فقط نمایش ساعت نوبت را تغییر می‌دهد.</small></div>
         </div>
 
         <section class="appointment-hours-settings">

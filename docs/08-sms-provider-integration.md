@@ -1,5 +1,7 @@
 # اتصال درگاه پیامک ملی پیامک
 
+For the SMS management module, see [09-sms-management.md](09-sms-management.md). The environment-based integration below describes the legacy gateway binding.
+
 ## وضعیت
 
 - درگاه با قرارداد `App\Contracts\SmsGateway` و پیاده‌سازی `MeliPayamakSmsGateway` به container لاراول متصل شده است.

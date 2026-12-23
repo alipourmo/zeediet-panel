@@ -2,14 +2,23 @@
 
 namespace App\Services\Sms;
 
+use App\Contracts\SmsReportingGateway;
+use App\Contracts\ConfiguredSmsGateway;
 use App\Contracts\SmsGateway;
+use App\Models\SmsProvider;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
-class MeliPayamakSmsGateway implements SmsGateway
+class MeliPayamakSmsGateway implements SmsReportingGateway, ConfiguredSmsGateway
 {
     private const SEND_ENDPOINT = 'https://rest.payamak-panel.com/api/SendSMS/SendSMS';
+
+    public static function fromProvider(SmsProvider $provider): SmsGateway
+    {
+        $credentials = $provider->credentials ?? [];
+        return new self((string) ($credentials['username'] ?? ''), (string) ($credentials['password'] ?? ''), (string) $provider->sender);
+    }
 
     public function __construct(
         private readonly string $username,
@@ -36,6 +45,7 @@ class MeliPayamakSmsGateway implements SmsGateway
         try {
             $response = Http::asForm()
                 ->acceptJson()
+                ->withoutRedirecting()
                 ->connectTimeout(min(5, $this->timeout))
                 ->timeout($this->timeout)
                 ->post(self::SEND_ENDPOINT, [
@@ -60,10 +70,42 @@ class MeliPayamakSmsGateway implements SmsGateway
         }
 
         $receipt = trim((string) $result);
-        if ($receipt === '' || preg_match('/^-\d+$/', $receipt)) {
-            throw new RuntimeException('درگاه پیامک ارسال را نپذیرفت.');
+        if (preg_match('/^-\d+$/', $receipt)) {
+            throw new SmsRejected('درگاه پیامک ارسال را نپذیرفت.');
+        }
+        if ($receipt === '') {
+            throw new RuntimeException('رسید معتبر دریافت نشد.');
         }
 
         return $receipt;
+    }
+
+    private function report(string $operation, array $parameters = []): mixed
+    {
+        $response = Http::asForm()->acceptJson()->withoutRedirecting()->connectTimeout(5)->timeout($this->timeout)
+            ->post('https://rest.payamak-panel.com/api/SendSMS/'.$operation, [
+                'UserName' => $this->username, 'PassWord' => $this->password, ...$parameters,
+            ]);
+        if (! $response->successful()) {
+            throw new RuntimeException('دریافت گزارش درگاه ناموفق بود.');
+        }
+        return $response->json('Value');
+    }
+
+    public function delivery(string $reference): ?string
+    {
+        if (! ctype_digit($reference)) {
+            return null;
+        }
+        $value = $this->report('GetDeliveries2', ['recID' => $reference]);
+        // Map only codes verified for the clinic's provider account.
+        $status = is_scalar($value) ? (config('sms.meli_delivery_map')[(string) $value] ?? null) : null;
+        return in_array($status, ['delivered', 'failed'], true) ? $status : null;
+    }
+
+    public function credit(): ?string
+    {
+        $value = $this->report('GetCredit');
+        return is_numeric($value) && (float) $value >= 0 ? (string) $value : null;
     }
 }

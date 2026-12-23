@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Services\AppointmentTimeDisplay;
 
 class Appointment extends Model
 {
@@ -21,6 +22,16 @@ class Appointment extends Model
     protected function casts(): array
     {
         return ['appointment_date' => 'date'];
+    }
+
+    public function formattedStartTime(): string
+    {
+        return app(AppointmentTimeDisplay::class)->format($this->start_time);
+    }
+
+    public function formattedEndTime(): string
+    {
+        return app(AppointmentTimeDisplay::class)->format($this->end_time);
     }
 
     public function client(): BelongsTo

@@ -42,7 +42,7 @@
                 <div class="calendar-events">
                     @forelse($dayAppointments as $appointment)
                         <a class="calendar-event calendar-event-{{ $appointment->status }}" href="{{ route('admin.appointments.show', $appointment) }}">
-                            <strong dir="ltr">{{ substr($appointment->start_time, 0, 5) }}–{{ substr($appointment->end_time, 0, 5) }}</strong>
+                            <strong dir="ltr">{{ $appointment->formattedStartTime() }}–{{ $appointment->formattedEndTime() }}</strong>
                             <span>{{ $appointment->client->full_name }}</span>
                             <small>{{ $appointment->services->pluck('name')->join('، ') ?: 'خدمتی ثبت نشده' }}</small>
                             <small>{{ $appointment->device?->name ? 'دستگاه: '.$appointment->device->name : '' }}{{ $appointment->assignedStaff ? ' · متخصص: '.$appointment->assignedStaff->name : '' }}{{ $appointment->assignedOperator ? ' · اپراتور: '.$appointment->assignedOperator->name : '' }}</small>

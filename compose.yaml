@@ -26,6 +26,18 @@ services:
       interval: 5s
       timeout: 5s
       retries: 30
+  scheduler:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    env_file: .env.docker
+    entrypoint: ["php", "artisan", "schedule:work"]
+    volumes:
+      - .:/app
+      - ./vendor:/app/vendor:ro
+    depends_on:
+      db:
+        condition: service_healthy
   vite:
     image: docker.arvancloud.ir/library/node:22-alpine
     working_dir: /app
